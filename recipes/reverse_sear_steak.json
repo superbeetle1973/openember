@@ -1,0 +1,29 @@
+{
+  "id": "reverse_sear_steak",
+  "name": "Reverse-Sear Ribeye",
+  "author": "OpenEmber",
+  "keepWarm": false,
+  "steps": [
+    {
+      "name": "Low smoke to temp",
+      "setpointF": 225,
+      "superSmoke": true,
+      "advance": { "type": "probe", "probe": 0, "targetF": 118 }
+    },
+    {
+      "name": "Preheat for sear",
+      "setpointF": 500,
+      "advance": { "type": "grill", "targetF": 480 }
+    },
+    {
+      "name": "Sear — flip at the beep",
+      "setpointF": 500,
+      "advance": { "type": "manual" }
+    },
+    {
+      "name": "Sear side two",
+      "setpointF": 500,
+      "advance": { "type": "probe", "probe": 0, "targetF": 130 }
+    }
+  ]
+}

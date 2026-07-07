@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenEmber Recipe",
+  "type": "object",
+  "required": ["id", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "id":   { "type": "string", "pattern": "^[a-z0-9_\\-]{1,39}$", "description": "unique filename-safe id" },
+    "name": { "type": "string", "maxLength": 47 },
+    "author": { "type": "string", "maxLength": 39 },
+    "keepWarm": { "type": "boolean", "default": true, "description": "drop to 165°F when finished instead of shutting down" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": ["setpointF", "advance"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "maxLength": 31 },
+          "setpointF": { "type": "number", "minimum": 150, "maximum": 500 },
+          "superSmoke": { "type": "boolean", "default": false, "description": "only effective at setpoints <= 225°F" },
+          "advance": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": { "enum": ["time", "probe", "grill", "manual"] },
+              "seconds": { "type": "integer", "minimum": 0, "description": "for type=time" },
+              "probe":   { "type": "integer", "minimum": 0, "maximum": 1, "description": "for type=probe" },
+              "targetF": { "type": "number", "description": "for type=probe or type=grill" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
