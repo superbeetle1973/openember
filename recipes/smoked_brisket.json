@@ -1,0 +1,29 @@
+{
+  "id": "smoked_brisket",
+  "name": "Smoked Brisket",
+  "author": "OpenEmber",
+  "keepWarm": true,
+  "steps": [
+    {
+      "name": "Super Smoke",
+      "setpointF": 180,
+      "superSmoke": true,
+      "advance": { "type": "time", "seconds": 10800 }
+    },
+    {
+      "name": "Cook to the stall",
+      "setpointF": 225,
+      "advance": { "type": "probe", "probe": 0, "targetF": 165 }
+    },
+    {
+      "name": "Wrap & finish",
+      "setpointF": 250,
+      "advance": { "type": "probe", "probe": 0, "targetF": 204 }
+    },
+    {
+      "name": "Rest",
+      "setpointF": 165,
+      "advance": { "type": "time", "seconds": 3600 }
+    }
+  ]
+}

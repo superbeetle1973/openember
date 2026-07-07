@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>OpenEmber</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🔥 OpenEmber</h1>
+    <span id="netbadge" class="badge">…</span>
+  </header>
+
+  <main>
+    <!-- Grill dashboard -->
+    <section class="card" id="grillCard">
+      <div class="readout">
+        <div class="big"><span id="grillTemp">--</span><span class="unit">°F</span></div>
+        <div class="sub">set <span id="setpoint">--</span>°F · <span id="grillState" class="pill">OFF</span></div>
+      </div>
+      <div class="ind">
+        <span class="dot" id="indAuger">auger</span>
+        <span class="dot" id="indIgniter">igniter</span>
+        <span class="dot" id="indFan">fan</span>
+        <span class="dot" id="indSmoke">smoke</span>
+      </div>
+      <div id="errbar" class="errbar hidden"></div>
+
+      <div class="controls">
+        <label>Setpoint
+          <input type="range" id="spRange" min="165" max="500" step="5" value="225" />
+          <output id="spOut">225°F</output>
+        </label>
+        <div class="row">
+          <button id="btnStart" class="primary">Ignite</button>
+          <button id="btnShutdown">Shutdown</button>
+          <button id="btnSmoke" class="toggle">Super Smoke</button>
+        </div>
+        <button id="btnClear" class="danger hidden">Clear Fault</button>
+      </div>
+    </section>
+
+    <!-- Probes -->
+    <section class="card">
+      <h2>Meat Probes</h2>
+      <div id="probes" class="probes"></div>
+    </section>
+
+    <!-- Make Now -->
+    <section class="card" id="cookCard">
+      <h2>Make Now</h2>
+      <div class="row">
+        <select id="recipeSelect"></select>
+        <button id="btnLoad">Load</button>
+      </div>
+      <div id="cookLive" class="hidden">
+        <div class="cook-head">
+          <strong id="cookRecipe"></strong>
+          <span id="cookState" class="pill"></span>
+        </div>
+        <div id="stepDots" class="dots"></div>
+        <div class="cook-step">
+          Step <span id="stepIdx"></span>/<span id="stepCount"></span>:
+          <b id="stepName"></b> — <span id="stepSp"></span>°F
+          <span id="stepSmoke" class="tag hidden">smoke</span>
+        </div>
+        <div class="cook-adv" id="cookAdv"></div>
+        <progress id="stepProg" max="100" value="0"></progress>
+        <div class="row">
+          <button id="btnBegin" class="primary">Begin Cook</button>
+          <button id="btnStop" class="hidden">Stop</button>
+          <button id="btnResume" class="hidden">Resume</button>
+          <button id="btnNext" class="hidden">Next Step ▸</button>
+          <button id="btnCancel" class="danger hidden">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <details class="card">
+      <summary>Recipe editor</summary>
+      <p class="hint">Paste or edit recipe JSON, then Save. See docs/RECIPE_FORMAT.md.</p>
+      <textarea id="recipeJson" rows="14" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="btnSaveRecipe" class="primary">Save Recipe</button>
+        <button id="btnDeleteRecipe" class="danger">Delete</button>
+      </div>
+    </details>
+  </main>
+
+  <footer>OpenEmber <span id="fwver"></span> · not affiliated with Traeger · <a href="https://github.com/superbeetle1973/openember">source</a></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

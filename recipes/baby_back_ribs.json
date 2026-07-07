@@ -1,0 +1,24 @@
+{
+  "id": "baby_back_ribs",
+  "name": "3-2-1 Baby Back Ribs",
+  "author": "OpenEmber",
+  "keepWarm": true,
+  "steps": [
+    {
+      "name": "Smoke unwrapped (3h)",
+      "setpointF": 180,
+      "superSmoke": true,
+      "advance": { "type": "time", "seconds": 10800 }
+    },
+    {
+      "name": "Wrap in foil (2h)",
+      "setpointF": 225,
+      "advance": { "type": "time", "seconds": 7200 }
+    },
+    {
+      "name": "Sauce & set (1h)",
+      "setpointF": 225,
+      "advance": { "type": "time", "seconds": 3600 }
+    }
+  ]
+}
